@@ -1,0 +1,369 @@
+:root {
+  --bg: #07070c;
+  --panel: #121218;
+  --panel2: #0f0f16;
+  --charcoal: #14141b;
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.65);
+  --indigo: #4b00ff; /* electric indigo */
+  --indigo2: #7a2cff;
+  --shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+  --radius-xl: 34px;
+  --radius-lg: 28px;
+  --tile-w: min(360px, 84vw);
+  --tile-h: 420px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 800px at 18% 12%, rgba(122, 44, 255, 0.22), transparent 60%),
+    radial-gradient(900px 700px at 78% 75%, rgba(75, 0, 255, 0.18), transparent 60%),
+    radial-gradient(700px 600px at 50% 45%, rgba(255, 255, 255, 0.05), transparent 50%),
+    linear-gradient(180deg, #06060b, #05050a 55%, #06060b);
+  overflow: hidden;
+}
+
+.stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.frame {
+  width: min(1200px, 100%);
+  height: min(720px, 100%);
+  border: 12px solid var(--indigo);
+  border-radius: calc(var(--radius-xl) + 12px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 0 1px rgba(75, 0, 255, 0.15),
+    0 40px 100px rgba(0, 0, 0, 0.65);
+  background: linear-gradient(180deg, rgba(18, 18, 24, 0.88), rgba(10, 10, 14, 0.88));
+  padding: 18px;
+}
+
+.scroller {
+  height: 100%;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 16px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  scroll-padding-right: 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  outline: none;
+
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(900px 350px at 30% 40%, rgba(75, 0, 255, 0.11), transparent 55%),
+    radial-gradient(700px 350px at 80% 60%, rgba(122, 44, 255, 0.09), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.scroller::-webkit-scrollbar {
+  height: 10px;
+}
+
+.scroller::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.scroller::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 999px;
+}
+
+.tile {
+  flex: 0 0 auto;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  scroll-snap-align: start;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-xl);
+  perspective: 1200px;
+}
+
+.tile:focus-visible {
+  outline: 3px solid rgba(122, 44, 255, 0.65);
+  outline-offset: 6px;
+}
+
+.tile__3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  border-radius: var(--radius-xl);
+}
+
+.tile[aria-pressed="true"] .tile__3d {
+  transform: rotateY(180deg);
+}
+
+.tile__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.tile__face--front {
+  background:
+    radial-gradient(700px 360px at 25% 15%, rgba(122, 44, 255, 0.18), transparent 62%),
+    radial-gradient(650px 420px at 85% 80%, rgba(75, 0, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, var(--charcoal), #101018);
+}
+
+.tile__face--back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(900px 420px at 30% 30%, rgba(75, 0, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, var(--panel), var(--panel2));
+}
+
+.metric {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  padding: 26px 26px 0 26px;
+}
+
+.metric__value {
+  font-weight: 800;
+  font-size: clamp(56px, 6vw, 86px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.metric__helper {
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+.chart {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 72%;
+  transform: translateZ(40px);
+  pointer-events: none;
+}
+
+.blob,
+.dot,
+.disc {
+  position: absolute;
+}
+
+.blob--1 {
+  width: 78%;
+  height: 56%;
+  left: -14%;
+  bottom: -10%;
+  border-radius: 70% 30% 55% 45% / 52% 55% 45% 48%;
+  background: radial-gradient(circle at 30% 30%, rgba(122, 44, 255, 0.9), rgba(75, 0, 255, 0.25) 60%, transparent 70%);
+  filter: blur(0.2px);
+  opacity: 0.9;
+}
+
+.blob--2 {
+  width: 72%;
+  height: 62%;
+  right: -18%;
+  bottom: -16%;
+  border-radius: 35% 65% 45% 55% / 55% 45% 55% 45%;
+  background:
+    radial-gradient(circle at 45% 35%, rgba(255, 255, 255, 0.18), transparent 55%),
+    radial-gradient(circle at 55% 45%, rgba(122, 44, 255, 0.55), rgba(75, 0, 255, 0.18) 62%, transparent 75%);
+  opacity: 0.95;
+}
+
+.dot--1 {
+  width: 18px;
+  height: 18px;
+  left: 18%;
+  bottom: 44%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.05),
+    0 18px 50px rgba(75, 0, 255, 0.35);
+}
+
+.dot--2 {
+  width: 12px;
+  height: 12px;
+  right: 22%;
+  bottom: 32%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 0 0 7px rgba(122, 44, 255, 0.12),
+    0 18px 60px rgba(75, 0, 255, 0.32);
+}
+
+.disc {
+  width: 180px;
+  height: 180px;
+  right: 16%;
+  bottom: 8%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 35%, rgba(0, 0, 0, 0) 65%),
+    radial-gradient(circle at 55% 55%, rgba(122, 44, 255, 0.9), rgba(75, 0, 255, 0.35) 58%, rgba(10, 10, 16, 0.1) 78%);
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.11) inset;
+  overflow: hidden;
+}
+
+/* subtle vertical banding overlay */
+.disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.04) 5px,
+      rgba(0, 0, 0, 0) 10px
+    );
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+
+/* variation per tile */
+.chart--a .disc {
+  right: 14%;
+  bottom: 10%;
+}
+.chart--b .disc {
+  right: 12%;
+  bottom: 14%;
+  transform: scale(0.95);
+}
+.chart--c .disc {
+  right: 18%;
+  bottom: 9%;
+  transform: scale(0.9);
+}
+.chart--d .disc {
+  right: 10%;
+  bottom: 12%;
+  transform: scale(0.92);
+}
+
+.back {
+  height: 100%;
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+  align-content: start;
+}
+
+.back__title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 24px;
+}
+
+.back__body {
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.45;
+  font-size: 15px;
+  max-width: 42ch;
+}
+
+/* motion */
+@media (prefers-reduced-motion: no-preference) {
+  .chart {
+    animation: floatY 7.2s ease-in-out infinite;
+  }
+
+  .chart--b {
+    animation-duration: 8.2s;
+    animation-delay: -1.8s;
+  }
+
+  .chart--c {
+    animation-duration: 7.8s;
+    animation-delay: -3.1s;
+  }
+
+  .chart--d {
+    animation-duration: 8.6s;
+    animation-delay: -2.4s;
+  }
+
+  .disc {
+    animation: discHue 9.5s linear infinite;
+  }
+}
+
+@keyframes floatY {
+  0% {
+    transform: translateY(0) translateZ(40px);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(40px);
+  }
+  100% {
+    transform: translateY(0) translateZ(40px);
+  }
+}
+
+@keyframes discHue {
+  0% {
+    filter: hue-rotate(0deg) saturate(1.05);
+  }
+  50% {
+    filter: hue-rotate(22deg) saturate(1.15);
+  }
+  100% {
+    filter: hue-rotate(0deg) saturate(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile__3d {
+    transition-duration: 120ms;
+  }
+}
+

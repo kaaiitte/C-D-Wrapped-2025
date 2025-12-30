@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card Tiles – Scroll + Flip</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Horizontally scrolling metric tiles">
+      <section class="frame" aria-label="Framed canvas">
+        <div class="scroller" id="tileScroller" tabindex="0" aria-label="Scrollable tiles">
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__3d">
+              <span class="tile__face tile__face--front">
+                <span class="metric">
+                  <span class="metric__value">90%</span>
+                  <span class="metric__helper">Add your data result here</span>
+                </span>
+                <span class="chart chart--a" aria-hidden="true">
+                  <span class="blob blob--1"></span>
+                  <span class="blob blob--2"></span>
+                  <span class="dot dot--1"></span>
+                  <span class="dot dot--2"></span>
+                  <span class="disc"></span>
+                </span>
+              </span>
+              <span class="tile__face tile__face--back">
+                <span class="back">
+                  <span class="back__title">Insight</span>
+                  <span class="back__body">
+                    Your top segment is outperforming baseline. Consider increasing budget while this trend holds.
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__3d">
+              <span class="tile__face tile__face--front">
+                <span class="metric">
+                  <span class="metric__value">90%</span>
+                  <span class="metric__helper">Add your data result here</span>
+                </span>
+                <span class="chart chart--b" aria-hidden="true">
+                  <span class="blob blob--1"></span>
+                  <span class="blob blob--2"></span>
+                  <span class="dot dot--1"></span>
+                  <span class="dot dot--2"></span>
+                  <span class="disc"></span>
+                </span>
+              </span>
+              <span class="tile__face tile__face--back">
+                <span class="back">
+                  <span class="back__title">Metric explanation</span>
+                  <span class="back__body">
+                    “90%” represents completion rate vs. target. It updates hourly and excludes partial sessions.
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__3d">
+              <span class="tile__face tile__face--front">
+                <span class="metric">
+                  <span class="metric__value">90%</span>
+                  <span class="metric__helper">Add your data result here</span>
+                </span>
+                <span class="chart chart--c" aria-hidden="true">
+                  <span class="blob blob--1"></span>
+                  <span class="blob blob--2"></span>
+                  <span class="dot dot--1"></span>
+                  <span class="dot dot--2"></span>
+                  <span class="disc"></span>
+                </span>
+              </span>
+              <span class="tile__face tile__face--back">
+                <span class="back">
+                  <span class="back__title">Note</span>
+                  <span class="back__body">
+                    Add longer text here to show how the back face handles wrapping and spacing.
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button class="tile" type="button" aria-pressed="false">
+            <span class="tile__3d">
+              <span class="tile__face tile__face--front">
+                <span class="metric">
+                  <span class="metric__value">90%</span>
+                  <span class="metric__helper">Add your data result here</span>
+                </span>
+                <span class="chart chart--d" aria-hidden="true">
+                  <span class="blob blob--1"></span>
+                  <span class="blob blob--2"></span>
+                  <span class="dot dot--1"></span>
+                  <span class="dot dot--2"></span>
+                  <span class="disc"></span>
+                </span>
+              </span>
+              <span class="tile__face tile__face--back">
+                <span class="back">
+                  <span class="back__title">Next step</span>
+                  <span class="back__body">
+                    Drill into cohorts with the largest variance to find the driver behind the improvement.
+                  </span>
+                </span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
