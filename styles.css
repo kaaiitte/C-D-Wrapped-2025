@@ -1,0 +1,390 @@
+:root {
+  --bg: #070910;
+  --fg: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.7);
+  --muted2: rgba(255, 255, 255, 0.55);
+  --stroke: rgba(255, 255, 255, 0.12);
+  --shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  --shadow2: 0 18px 42px rgba(0, 0, 0, 0.45);
+  --radius: 22px;
+  --tileW: 320px;
+  --tileH: 220px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 20% 0%, rgba(64, 120, 255, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 90% 30%, rgba(255, 106, 196, 0.16), transparent 55%),
+    radial-gradient(900px 600px at 50% 110%, rgba(66, 255, 190, 0.1), transparent 55%),
+    var(--bg);
+  color: var(--fg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 42px 18px 60px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 2px 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.scrollControls {
+  display: flex;
+  gap: 10px;
+}
+
+.iconBtn {
+  border: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--fg);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.iconBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.tilesWrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.edgeFade {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  z-index: 3;
+}
+
+.edgeFadeLeft {
+  left: 0;
+  background: linear-gradient(90deg, rgba(7, 9, 16, 1), rgba(7, 9, 16, 0));
+}
+
+.edgeFadeRight {
+  right: 0;
+  background: linear-gradient(270deg, rgba(7, 9, 16, 1), rgba(7, 9, 16, 0));
+}
+
+.tiles {
+  display: flex;
+  gap: 14px;
+  padding: 18px 6px 22px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.tiles::-webkit-scrollbar {
+  height: 10px;
+}
+.tiles::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.tiles::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tileBtn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  width: var(--tileW);
+  height: var(--tileH);
+  perspective: 1200px;
+}
+
+.tileBtn:focus-visible {
+  outline: none;
+}
+
+.tileBtn:focus-visible .tileShell {
+  box-shadow:
+    0 0 0 3px rgba(120, 180, 255, 0.45),
+    var(--shadow);
+}
+
+.tileShell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  box-shadow: var(--shadow2);
+}
+
+.tileBtn:hover .tileShell {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px) rotateX(0.2deg) rotateY(-0.2deg);
+}
+
+.tileBtn.isFlipped .tileShell {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  backface-visibility: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.front {
+  background:
+    radial-gradient(1200px 520px at 0% 0%, rgba(255, 255, 255, 0.08), transparent 44%),
+    radial-gradient(520px 480px at 90% 10%, rgba(255, 255, 255, 0.08), transparent 52%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(900px 520px at 10% 0%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+  background:
+    radial-gradient(900px 520px at 10% 20%, color-mix(in srgb, var(--c1) 38%, transparent), transparent 55%),
+    radial-gradient(700px 420px at 80% 20%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 58%),
+    radial-gradient(800px 560px at 60% 120%, color-mix(in srgb, var(--c3) 24%, transparent), transparent 62%);
+  filter: saturate(1.25) contrast(1.05);
+}
+
+.grain {
+  position: absolute;
+  inset: -20%;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  padding: 18px 18px 14px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.07);
+}
+
+.metricRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 6px;
+  z-index: 2;
+}
+
+.value {
+  font-size: 66px;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+  text-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted2);
+  font-size: 12px;
+}
+
+.hint .pill {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.14);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.chart svg {
+  position: absolute;
+  right: -16px;
+  bottom: -18px;
+  width: 86%;
+  height: 86%;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+.floatA {
+  animation: floatA 7.5s ease-in-out infinite;
+  transform-origin: 60% 60%;
+}
+.floatB {
+  animation: floatB 9.5s ease-in-out infinite;
+  transform-origin: 40% 55%;
+}
+.floatC {
+  animation: floatC 11.5s ease-in-out infinite;
+  transform-origin: 50% 40%;
+}
+
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(-6px, -7px, 0) rotate(1.2deg);
+  }
+}
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(1deg);
+  }
+  50% {
+    transform: translate3d(7px, -4px, 0) rotate(-1.2deg);
+  }
+}
+@keyframes floatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-3px, 8px, 0) rotate(1.3deg);
+  }
+}
+
+.backTitle {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.backBody {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.backMeta {
+  margin: 0;
+  color: var(--muted2);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.backMeta code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 740px) {
+  :root {
+    --tileW: 290px;
+    --tileH: 210px;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .edgeFade {
+    width: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tileShell {
+    transition: none;
+  }
+  .tileBtn:hover .tileShell {
+    transform: none;
+  }
+  .floatA,
+  .floatB,
+  .floatC {
+    animation: none;
+  }
+}
+
