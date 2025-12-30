@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metric Tiles — Horizontal Scroll + Flip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <section class="frame" aria-label="Metrics">
+        <header class="frame__header">
+          <h1 class="frame__title">Metrics</h1>
+          <p class="frame__hint">Scroll sideways · Click a tile to flip</p>
+        </header>
+
+        <div class="scroller" id="metricScroller" aria-label="Metric tiles">
+          <!-- Tile 1 -->
+          <article
+            class="tile"
+            data-flipped="false"
+            style="
+              --ring: #6c4bff;
+              --shapeA: #ff4fd8;
+              --shapeB: #ff7a38;
+              --shapeC: #9d79ff;
+              --discA: #6c4bff;
+              --discB: #ff3e9d;
+              --lime: #c8ff3d;
+            "
+          >
+            <button class="tile__button" type="button" aria-pressed="false">
+              <span class="sr-only">Toggle tile details</span>
+              <div class="card" aria-hidden="true">
+                <div class="card__face card__face--front">
+                  <div class="tile__content">
+                    <div class="tile__metric">90%</div>
+                    <div class="tile__sub">Add your data result here</div>
+                  </div>
+
+                  <div class="viz" aria-hidden="true">
+                    <div class="blob blob--a"></div>
+                    <div class="blob blob--b"></div>
+                    <div class="circle circle--ring"></div>
+                    <div class="circle circle--solid"></div>
+                    <div class="disc"></div>
+                    <div class="lime"></div>
+                  </div>
+                </div>
+
+                <div class="card__face card__face--back">
+                  <div class="back__text">
+                    <div class="back__title">Strong conversion lift</div>
+                    <p class="back__body">
+                      Your funnel is healthy: the top-of-funnel is feeding consistently and
+                      drop-off is low. Consider scaling spend while monitoring CAC.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <!-- Tile 2 -->
+          <article
+            class="tile"
+            data-flipped="false"
+            style="
+              --ring: #7b5cff;
+              --shapeA: #ff2f9a;
+              --shapeB: #ffb21a;
+              --shapeC: #8b7bff;
+              --discA: #7b5cff;
+              --discB: #00d1ff;
+              --lime: #b8ff2c;
+            "
+          >
+            <button class="tile__button" type="button" aria-pressed="false">
+              <span class="sr-only">Toggle tile details</span>
+              <div class="card" aria-hidden="true">
+                <div class="card__face card__face--front">
+                  <div class="tile__content">
+                    <div class="tile__metric">90%</div>
+                    <div class="tile__sub">Add your data result here</div>
+                  </div>
+
+                  <div class="viz" aria-hidden="true">
+                    <div class="blob blob--c"></div>
+                    <div class="blob blob--d"></div>
+                    <div class="circle circle--ring"></div>
+                    <div class="circle circle--solid alt"></div>
+                    <div class="disc alt"></div>
+                    <div class="lime"></div>
+                  </div>
+                </div>
+
+                <div class="card__face card__face--back">
+                  <div class="back__text">
+                    <div class="back__title">Retention is compounding</div>
+                    <p class="back__body">
+                      Cohorts are holding steady week over week. Shipping small improvements is
+                      likely to stack into a meaningful long-term gain.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <!-- Tile 3 -->
+          <article
+            class="tile"
+            data-flipped="false"
+            style="
+              --ring: #5a46ff;
+              --shapeA: #ff6ad5;
+              --shapeB: #ff5f4a;
+              --shapeC: #b08cff;
+              --discA: #5a46ff;
+              --discB: #ff7a38;
+              --lime: #cfff3a;
+            "
+          >
+            <button class="tile__button" type="button" aria-pressed="false">
+              <span class="sr-only">Toggle tile details</span>
+              <div class="card" aria-hidden="true">
+                <div class="card__face card__face--front">
+                  <div class="tile__content">
+                    <div class="tile__metric">90%</div>
+                    <div class="tile__sub">Add your data result here</div>
+                  </div>
+
+                  <div class="viz" aria-hidden="true">
+                    <div class="blob blob--e"></div>
+                    <div class="blob blob--f"></div>
+                    <div class="circle circle--ring"></div>
+                    <div class="circle circle--solid"></div>
+                    <div class="disc"></div>
+                    <div class="lime"></div>
+                  </div>
+                </div>
+
+                <div class="card__face card__face--back">
+                  <div class="back__text">
+                    <div class="back__title">Operational efficiency</div>
+                    <p class="back__body">
+                      You’re getting more output per unit of effort. Keep a tight feedback loop
+                      and invest in automation where it removes repetitive work.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <!-- Tile 4 -->
+          <article
+            class="tile"
+            data-flipped="false"
+            style="
+              --ring: #6a57ff;
+              --shapeA: #ff3e9d;
+              --shapeB: #ff8a2a;
+              --shapeC: #8f76ff;
+              --discA: #6a57ff;
+              --discB: #ff2bd6;
+              --lime: #bfff2e;
+            "
+          >
+            <button class="tile__button" type="button" aria-pressed="false">
+              <span class="sr-only">Toggle tile details</span>
+              <div class="card" aria-hidden="true">
+                <div class="card__face card__face--front">
+                  <div class="tile__content">
+                    <div class="tile__metric">90%</div>
+                    <div class="tile__sub">Add your data result here</div>
+                  </div>
+
+                  <div class="viz" aria-hidden="true">
+                    <div class="blob blob--g"></div>
+                    <div class="blob blob--h"></div>
+                    <div class="circle circle--ring"></div>
+                    <div class="circle circle--solid alt2"></div>
+                    <div class="disc alt2"></div>
+                    <div class="lime"></div>
+                  </div>
+                </div>
+
+                <div class="card__face card__face--back">
+                  <div class="back__text">
+                    <div class="back__title">Quality is trending up</div>
+                    <p class="back__body">
+                      Fewer regressions and faster recovery time. Maintain the pace with
+                      lightweight guardrails (tests + good defaults) rather than heavy process.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <!-- Tile 5 -->
+          <article
+            class="tile"
+            data-flipped="false"
+            style="
+              --ring: #7c62ff;
+              --shapeA: #ff56db;
+              --shapeB: #ff6f2f;
+              --shapeC: #a58bff;
+              --discA: #7c62ff;
+              --discB: #00d8ff;
+              --lime: #c8ff3d;
+            "
+          >
+            <button class="tile__button" type="button" aria-pressed="false">
+              <span class="sr-only">Toggle tile details</span>
+              <div class="card" aria-hidden="true">
+                <div class="card__face card__face--front">
+                  <div class="tile__content">
+                    <div class="tile__metric">90%</div>
+                    <div class="tile__sub">Add your data result here</div>
+                  </div>
+
+                  <div class="viz" aria-hidden="true">
+                    <div class="blob blob--i"></div>
+                    <div class="blob blob--j"></div>
+                    <div class="circle circle--ring"></div>
+                    <div class="circle circle--solid"></div>
+                    <div class="disc alt3"></div>
+                    <div class="lime"></div>
+                  </div>
+                </div>
+
+                <div class="card__face card__face--back">
+                  <div class="back__text">
+                    <div class="back__title">Momentum signal</div>
+                    <p class="back__body">
+                      The trend is stable and favorable. This is a good time to run a single
+                      focused experiment—one variable, one week, clear success criteria.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
