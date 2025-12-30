@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scrolling Tiles Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="header__title">Scrolling Tiles</h1>
+        <p class="header__subtitle">
+          Click a tile to flip. Hover pauses. Press <kbd>Esc</kbd> to close a flipped tile.
+        </p>
+      </header>
+
+      <section class="scroller" aria-label="Key metrics (auto-scrolling tiles)">
+        <div class="marquee" data-marquee>
+          <div class="marquee__inner">
+            <div class="marquee__track" aria-hidden="false">
+              <button
+                class="tile tile--a"
+                type="button"
+                aria-pressed="false"
+                aria-label="Uptime 98 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Uptime</span>
+                      <span class="tile__value">98<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Uptime</span>
+                    <span class="tile__backBody">
+                      98% availability this month. Automated failover and proactive alerts kept
+                      incidents short and recoveries fast.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                class="tile tile--b"
+                type="button"
+                aria-pressed="false"
+                aria-label="Conversion 42 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Conversion</span>
+                      <span class="tile__value">42<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Conversion</span>
+                    <span class="tile__backBody">
+                      42% of visitors completed the primary goal. Streamlined forms and clearer
+                      pricing helped reduce drop-off.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                class="tile tile--c"
+                type="button"
+                aria-pressed="false"
+                aria-label="Satisfaction 76 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Satisfaction</span>
+                      <span class="tile__value">76<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Satisfaction</span>
+                    <span class="tile__backBody">
+                      76% positive feedback. The top drivers were faster support response times and
+                      fewer onboarding steps.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <!-- Duplicate track for seamless looping scroll -->
+            <div class="marquee__track" aria-hidden="true">
+              <button
+                class="tile tile--a"
+                type="button"
+                tabindex="-1"
+                aria-pressed="false"
+                aria-label="Uptime 98 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Uptime</span>
+                      <span class="tile__value">98<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Uptime</span>
+                    <span class="tile__backBody">
+                      98% availability this month. Automated failover and proactive alerts kept
+                      incidents short and recoveries fast.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                class="tile tile--b"
+                type="button"
+                tabindex="-1"
+                aria-pressed="false"
+                aria-label="Conversion 42 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Conversion</span>
+                      <span class="tile__value">42<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Conversion</span>
+                    <span class="tile__backBody">
+                      42% of visitors completed the primary goal. Streamlined forms and clearer
+                      pricing helped reduce drop-off.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+
+              <button
+                class="tile tile--c"
+                type="button"
+                tabindex="-1"
+                aria-pressed="false"
+                aria-label="Satisfaction 76 percent (click to flip)"
+              >
+                <span class="tile__inner">
+                  <span class="tile__face tile__front">
+                    <span class="tile__blobs" aria-hidden="true">
+                      <span class="blob blob--1"></span>
+                      <span class="blob blob--2"></span>
+                      <span class="blob blob--3"></span>
+                    </span>
+                    <span class="tile__meta">
+                      <span class="tile__kicker">Satisfaction</span>
+                      <span class="tile__value">76<span class="tile__unit">%</span></span>
+                    </span>
+                    <span class="tile__hint">Tap to flip</span>
+                  </span>
+                  <span class="tile__face tile__back">
+                    <span class="tile__backTitle">Satisfaction</span>
+                    <span class="tile__backBody">
+                      76% positive feedback. The top drivers were faster support response times and
+                      fewer onboarding steps.
+                    </span>
+                    <span class="tile__backHint">Tap to return</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
