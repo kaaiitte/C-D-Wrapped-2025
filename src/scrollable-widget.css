@@ -1,0 +1,88 @@
+/* Scrollable Widget (SW)
+   - Native scrolling (good accessibility/perf)
+   - Custom, draggable scrollbar overlay
+*/
+
+.sw {
+  --sw-bg: #0b1020;
+  --sw-fg: #e6eaf2;
+  --sw-border: rgba(255, 255, 255, 0.12);
+  --sw-thumb: rgba(255, 255, 255, 0.38);
+  --sw-thumb-hover: rgba(255, 255, 255, 0.55);
+  --sw-track: rgba(255, 255, 255, 0.10);
+  --sw-radius: 12px;
+  --sw-scrollbar-width: 10px;
+  --sw-scrollbar-padding: 6px;
+
+  position: relative;
+  background: var(--sw-bg);
+  color: var(--sw-fg);
+  border: 1px solid var(--sw-border);
+  border-radius: var(--sw-radius);
+  overflow: hidden; /* keep overlay scrollbar inside rounding */
+}
+
+.sw:focus-within {
+  outline: 2px solid rgba(120, 170, 255, 0.65);
+  outline-offset: 2px;
+}
+
+.sw__viewport {
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  /* Hide native scrollbars (still scrolls) */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge legacy */
+}
+
+.sw__viewport::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.sw__content {
+  /* The content wrapper exists mostly so we can observe size changes reliably */
+  min-height: 100%;
+}
+
+.sw__scrollbar {
+  position: absolute;
+  top: var(--sw-scrollbar-padding);
+  bottom: var(--sw-scrollbar-padding);
+  right: var(--sw-scrollbar-padding);
+
+  width: var(--sw-scrollbar-width);
+  border-radius: 999px;
+  background: var(--sw-track);
+  opacity: 0;
+  transform: translateZ(0);
+  transition: opacity 140ms ease;
+  pointer-events: none; /* enabled only when visible */
+}
+
+.sw--scrollbar-visible .sw__scrollbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sw__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--sw-thumb);
+  cursor: pointer;
+}
+
+.sw__thumb:hover {
+  background: var(--sw-thumb-hover);
+}
+
+.sw__thumb:active {
+  background: var(--sw-thumb-hover);
+}
+
