@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metric Tiles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1 class="title">Metrics</h1>
+          <p class="subtitle">Scroll horizontally. Click a tile to flip.</p>
+        </div>
+        <div class="scrollControls" aria-hidden="true">
+          <button class="iconBtn" type="button" data-scroll="left" title="Scroll left">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button class="iconBtn" type="button" data-scroll="right" title="Scroll right">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="tilesWrap" aria-label="Key metrics">
+        <div class="edgeFade edgeFadeLeft" aria-hidden="true"></div>
+        <div class="edgeFade edgeFadeRight" aria-hidden="true"></div>
+        <div class="tiles" id="metricTiles"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./metric-tiles.js"></script>
+  </body>
+</html>
